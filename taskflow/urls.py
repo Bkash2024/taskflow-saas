@@ -19,5 +19,7 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('todos.urls')), # <--- This connects urls
+    # 1. This enables Login, Logout, Password Reset URLs automatically
+    path('accounts/', include('django.contrib.auth.urls')),
+    path('', include('todos.urls')), # 2.your App urls
 ]
